@@ -4406,6 +4406,7 @@ __metadata:
     enhanced-resolve: "npm:^5.8.2"
     escape-string-regexp: "npm:^4.0.0"
     find-cache-dir: "npm:^3.3.2"
+    globby: "npm:^11.1.0"
     html-minifier: "npm:^4.0.0"
     json5: "npm:^2.2.2"
     loader-utils: "npm:^3.2.0"
@@ -4417,7 +4418,6 @@ __metadata:
     tslib: "npm:^2.3.0"
     typescript: "npm:^4.3.5"
     utility-types: "npm:^3.10.0"
-    vscode-ripgrep: "npm:^1.12.1"
     webpack: "npm:^5.112.2"
   peerDependencies:
     "@goji/core": "*"
@@ -7876,13 +7876,6 @@ __metadata:
   version: 1.2.0
   resolution: "address@npm:1.2.0"
   checksum: 10c0/efb0c96fd6e86cd15a5546669bb19cde7f7b0faa44f124bc9d047c779526fefbcd823a51817fc7d446ef303c215d8bfe1972f0357d670829993da87d4f38e26c
-  languageName: node
-  linkType: hard
-
-"agent-base@npm:5":
-  version: 5.1.1
-  resolution: "agent-base@npm:5.1.1"
-  checksum: 10c0/3baa3f01072c16e3955ce7802166e576cde9831af82b262aae1c780af49c0c84e82e64ba9ef9e7d1704fe29e9f0096a78a4f998ec137360fee3cb95186f97161
   languageName: node
   linkType: hard
 
@@ -14514,16 +14507,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"https-proxy-agent@npm:^4.0.0":
-  version: 4.0.0
-  resolution: "https-proxy-agent@npm:4.0.0"
-  dependencies:
-    agent-base: "npm:5"
-    debug: "npm:4"
-  checksum: 10c0/fbba3e037ec04e1850e867064a763b86dd884baae9c5f4ad380504e321068c9e9b5de79cf2f3a28ede7c36036dce905b58d9f51703c5b3884d887114f4887f77
-  languageName: node
-  linkType: hard
-
 "https-proxy-agent@npm:^7.0.6":
   version: 7.0.6
   resolution: "https-proxy-agent@npm:7.0.6"
@@ -20331,13 +20314,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"proxy-from-env@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "proxy-from-env@npm:1.1.0"
-  checksum: 10c0/fe7dd8b1bdbbbea18d1459107729c3e4a2243ca870d26d34c2c1bcd3e4425b7bcc5112362df2d93cc7fb9746f6142b5e272fd1cc5c86ddf8580175186f6ad42b
-  languageName: node
-  linkType: hard
-
 "prr@npm:~1.0.1":
   version: 1.0.1
   resolution: "prr@npm:1.0.1"
@@ -24034,16 +24010,6 @@ __metadata:
   version: 1.1.2
   resolution: "vm-browserify@npm:1.1.2"
   checksum: 10c0/0cc1af6e0d880deb58bc974921320c187f9e0a94f25570fca6b1bd64e798ce454ab87dfd797551b1b0cc1849307421aae0193cedf5f06bdb5680476780ee344b
-  languageName: node
-  linkType: hard
-
-"vscode-ripgrep@npm:^1.12.1":
-  version: 1.13.2
-  resolution: "vscode-ripgrep@npm:1.13.2"
-  dependencies:
-    https-proxy-agent: "npm:^4.0.0"
-    proxy-from-env: "npm:^1.1.0"
-  checksum: 10c0/7d1b980887d534e22f728b524c2577edae6672bd7761aa6ea30d94c596d09614b7302c6039a43613b07e77dde85e0c460706ac7a5063e37d672b10f5bf38fea7
   languageName: node
   linkType: hard
 
