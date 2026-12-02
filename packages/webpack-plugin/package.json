@@ -41,7 +41,7 @@
     "lodash": "^4.18.1",
     "posthtml": "^0.16.5",
     "posthtml-parser": "^0.10.1",
-    "terser": "^5.14.2",
+    "terser": "^5.51.3",
     "tslib": "^2.3.0"
   },
   "peerDependencies": {
