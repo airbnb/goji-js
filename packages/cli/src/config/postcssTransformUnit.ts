@@ -30,7 +30,7 @@ const postcssTransformUnit: PluginCreator<Partial<Options>> = (options = {}) => 
     }
 
     return str.replace(
-      new RegExp(`\\b(\\d+(\\.\\d+)?)${mergedOptions.sourceUnit}\\b`, 'g'),
+      new RegExp(`(\\b\\d+(\\.\\d+)?|\\.\\d+)${mergedOptions.sourceUnit}\\b`, 'g'),
       (_match, x) => {
         const size = (x * mergedOptions.multiple) / mergedOptions.divisor;
         return size % 1 === 0
