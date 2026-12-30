@@ -46,4 +46,19 @@ describe('postcss-transform-unit', () => {
     });
     expect(result.css).toMatchSnapshot();
   });
+
+  test('decimals without a leading zero', async () => {
+    const result = await postcss([
+      // eslint-disable-next-line global-require
+      require('../postcssTransformUnit')({
+        divisor: 1,
+        multiple: 2,
+        sourceUnit: 'px',
+        targetUnit: 'rpx',
+      }),
+    ]).process('.a { border-width: .5px; margin: -.5px 1.5px 0.5px }', {
+      from: '/path/to/file.css',
+    });
+    expect(result.css).toBe('.a { border-width: 1rpx; margin: -1rpx 3rpx 1rpx }');
+  });
 });
