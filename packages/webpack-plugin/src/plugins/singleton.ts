@@ -5,6 +5,9 @@ import { getChunkName } from '../utils/chunkName';
 
 const SOURCE_NAME = '';
 
+// webpack decides between `var`, `let` and `const` by its version and by `output.environment`
+const MODULE_CACHE_DECLARATION = /\b(?:var|let|const) __webpack_module_cache__ = {};/;
+
 /**
  * this plugin is designed to support multi `_goji_runtime.js` in mini program.
  * there are several cases result in multi runtime:
@@ -29,9 +32,8 @@ export class GojiSingletonRuntimeWebpackPlugin extends GojiBasedWebpackPlugin {
           const { globalObject } = compilation.outputOptions;
           const sourceString = source.source().toString();
           const output = new webpack.sources.ReplaceSource(source, SOURCE_NAME);
-          const ORIGINAL_CODE = `${context.runtimeTemplate.renderConst()} __webpack_module_cache__ = {};`;
-          const findPosition = sourceString.indexOf(ORIGINAL_CODE);
-          if (findPosition === -1) {
+          const declaration = MODULE_CACHE_DECLARATION.exec(sourceString);
+          if (!declaration) {
             throw new Error(
               `Webpack module cache declaration not found in chunk "${getChunkName(
                 context.chunk,
@@ -39,8 +41,8 @@ export class GojiSingletonRuntimeWebpackPlugin extends GojiBasedWebpackPlugin {
             );
           }
           output.replace(
-            findPosition,
-            findPosition + ORIGINAL_CODE.length - 1,
+            declaration.index,
+            declaration.index + declaration[0].length - 1,
             Template.prefix(
               Template.asString([
                 `if (!${globalObject}.__gojiWebpackModuleCache) {`,
