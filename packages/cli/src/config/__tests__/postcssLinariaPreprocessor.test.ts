@@ -23,6 +23,27 @@ describe('postcss-linaria-preprocessor', () => {
     expect(transform(css)).resolves.toMatchSnapshot();
   });
 
+  test('preserves the cascade within :global()', async () => {
+    const css = '.a { :global() { page { color: red; } page { color: blue; } } }';
+
+    expect(await transform(css)).toBe('.a { } page { color: red; } page { color: blue; }');
+  });
+
+  test('keeps :global() blocks in source order before the next rule', async () => {
+    const css = `
+      .a {
+        :global() { .first {} /* keep */ @media screen { .second { color: red; } } }
+        :global() {}
+        :global() { .third {} }
+      }
+      .b {}
+    `;
+
+    expect((await transform(css)).trim().replace(/\s+/g, ' ')).toBe(
+      '.a { } .first {} /* keep */ @media screen { .second { color: red; } } .third {} .b {}',
+    );
+  });
+
   test('keyframes rename', () => {
     const css = `
       .a {
