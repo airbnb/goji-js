@@ -1,5 +1,5 @@
 /* eslint-disable import/no-import-module-exports */
-import type { PluginCreator } from 'postcss';
+import type { ChildNode, PluginCreator } from 'postcss';
 import valueParser from 'postcss-value-parser';
 
 const reserved = [
@@ -68,10 +68,13 @@ const postcssLinariaPreprocessor: PluginCreator<Options> = () => ({
         });
 
         // extract the global rule to the top of the root
+        let insertAfterNode: ChildNode = node;
         node.walkRules(/^:global\(\)$/, globalRule => {
+          const globalNodes = [...globalRule.nodes];
           globalRule.remove();
-          for (const globalNode of globalRule.nodes) {
-            root.insertAfter(node, globalNode);
+          for (const globalNode of globalNodes) {
+            root.insertAfter(insertAfterNode, globalNode);
+            insertAfterNode = globalNode;
           }
         });
       }
